@@ -1,0 +1,20 @@
+/* LingAn screen code — generated from scripts/templates, do not edit */
+document.getElementById("lgw").innerHTML="<h2 class=\"sr-only\">Подборка текстов для чтения: можно загрузить понравившиеся</h2><style>.sw{padding:.25rem 0 .5rem;font-size:14px;line-height:1.5}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bd{font-size:12px;padding:2px 8px;border-radius:var(--radius);background:var(--bg-neutral);color:var(--text-secondary);display:inline-flex;align-items:center;gap:4px}.b-ac{background:var(--bg-accent);color:var(--text-accent)}.b-ok{background:var(--bg-success);color:var(--text-success)}.mut{color:var(--text-secondary);font-size:13px}.it{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:10px}.it.off{opacity:1;background:transparent}.it.off .tt,.it.off .wy{color:var(--text-muted);text-decoration:line-through}.tt{font-family:var(--font-voice);font-size:18px;line-height:1.35;margin:6px 0 4px}.sw button{font-size:13px;height:30px;padding:0 10px}</style><div class=\"sw\" id=\"sw\"></div>";
+const D=JSON.parse(document.getElementById("lgd").textContent);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const off=new Set();
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return '';}};
+function draw(){let h='<div class="row"><span class="bd b-ac"><i class="ti ti-world-search" aria-hidden="true"></i>Подборка · '+esc(D.ln)+'</span><span class="mut">'+D.items.length+' текстов — ничего не добавлено, пока ты не нажмёшь «Добавить»</span></div>';
+if(!D.items.length)h+='<div class="mut" style="margin-top:10px">Пока пусто.</div>';
+D.items.forEach(x=>{const o=off.has(x.id);h+='<div class="it'+(o?' off':'')+'"><div class="row">'+(x.kind?'<span class="bd">'+esc(x.kind)+'</span>':'')+(x.level?'<span class="bd b-ok">'+esc(x.level)+'</span>':'')+(x.words?'<span class="bd">≈'+Number(x.words).toLocaleString('ru-RU')+' слов</span>':'')+(x.topic?'<span class="bd">'+esc(x.topic)+(x.entity?' · '+esc(x.entity):'')+'</span>':'')+(x.slot==='explore'?'<span class="bd b-ac"><i class="ti ti-compass" aria-hidden="true"></i>новая тема</span>':x.slot==='interest'?'<span class="bd b-ok"><i class="ti ti-heart" aria-hidden="true"></i>по твоим интересам</span>':'')+(x.ai?'<span class="bd" style="background:var(--bg-warning);color:var(--text-warning)"><i class="ti ti-robot" aria-hidden="true"></i>ИИ</span>':'')+'<span class="mut" style="margin-left:auto">'+esc(x.source||host(x.url))+(x.license?' · '+esc(x.license):'')+'</span></div><div class="tt">'+esc(x.title)+'</div>'+(x.why?'<div class="mut wy">'+esc(x.why)+'</div>':'')+
+'<div class="row" style="margin-top:8px">'+(o?'<button data-u="'+x.id+'"><i class="ti ti-arrow-back-up" aria-hidden="true"></i> Вернуть</button>':'<button data-l="'+x.id+'"><i class="ti ti-plus" aria-hidden="true"></i> Добавить ↗</button>'+(x.url?'<button data-o="'+esc(x.url)+'"><i class="ti ti-external-link" aria-hidden="true"></i> Открыть</button>':'')+'<button data-x="'+x.id+'"><i class="ti ti-thumb-down" aria-hidden="true"></i> Не интересно</button>')+'</div></div>';});
+h+='<div class="row" style="margin-top:14px"><button data-m="more"><i class="ti ti-refresh" aria-hidden="true"></i> Ещё в том же духе ↗</button><button data-m="other"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> Другие темы ↗</button></div>';R.innerHTML=h;}
+const R=document.getElementById('sw');
+const tail=()=>off.size?' (не интересно: '+[...off].join(', ')+')':'';
+R.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.l)return sendPrompt('LingAn: добавить предложенный текст '+d.l+' ['+D.lang+']'+tail());
+if(d.o)return openLink(d.o);
+if(d.x){off.add(d.x);return draw();}if(d.u){off.delete(d.u);return draw();}
+if(d.m==='more')return sendPrompt('LingAn: подбери ещё тексты в том же духе ['+D.lang+']'+tail());
+if(d.m==='other')return sendPrompt('LingAn: подбери тексты на другие темы ['+D.lang+']'+tail());});
+draw();

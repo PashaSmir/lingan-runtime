@@ -1,8 +1,8 @@
 {
- "version": "2.28.0",
+ "version": "2.28.1",
  "files": {
   "autopilot": "901cd24c6ca70f5a",
-  "fluency": "102999194a37df6c",
+  "fluency": "aa924e33be84665f",
   "grammar": "945fe4a3015e63cb",
   "help": "34f831a71cab620d",
   "home": "d5878f5810f9b255",

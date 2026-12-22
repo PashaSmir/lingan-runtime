@@ -1,10 +1,10 @@
 {
- "version": "2.33.0",
+ "version": "2.35.0",
  "files": {
   "autopilot": "901cd24c6ca70f5a",
   "fluency": "aa924e33be84665f",
   "grammar": "945fe4a3015e63cb",
-  "help": "de2faca86e279ccf",
+  "help": "40eadf04e21ff3c9",
   "home": "0972decd7e2f8968",
   "level": "f70f9a4daaa82610",
   "practice": "c967f7ae797d48c8",
